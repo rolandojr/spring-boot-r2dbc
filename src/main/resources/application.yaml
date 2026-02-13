@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: spring-boot-r2dbc
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/example_db
+    username: postgres
+    password: postgres
+    pool:
+      initial-size: 5
+      max-size: 50
+      max-idle-time: 30m
+      max-create-connection-time: 5s
+
+logging:
+  level:
+    org.springframework.r2dbc.connection: ERROR
+    io.r2dbc.postgresql.QUERY: ERROR
