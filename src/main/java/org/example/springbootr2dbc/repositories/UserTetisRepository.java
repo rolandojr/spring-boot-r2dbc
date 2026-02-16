@@ -12,18 +12,7 @@ import reactor.core.publisher.Mono;
 public interface UserTetisRepository extends ReactiveCrudRepository<UserTetis, Integer> {
 
     @Query("""
-                UPDATE user_tetis
-                SET available = false,
-                    locked_at = NOW()
-                WHERE id = (
-                    SELECT id
-                    FROM user_tetis
-                    WHERE available = true
-                    ORDER BY id
-                    FOR UPDATE SKIP LOCKED
-                    LIMIT 1
-                )
-                RETURNING *
+            SELECT * FROM pick_user_tetis()
             """)
     Mono<UserTetis> lockFirstAvailable();
 
